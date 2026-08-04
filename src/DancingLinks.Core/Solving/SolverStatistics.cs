@@ -19,35 +19,35 @@ public sealed record SolverStatistics
     }
 
     /// <summary>Gets search-frame entries.</summary>
-    public long RecursiveCalls { get; }
+    public long RecursiveCalls { get; internal init; }
 
     /// <summary>Gets candidate rows explored.</summary>
-    public long CandidateRowsVisited { get; }
+    public long CandidateRowsVisited { get; internal init; }
 
     /// <summary>Gets cover calls.</summary>
-    public long ColumnsCovered { get; }
+    public long ColumnsCovered { get; internal init; }
 
     /// <summary>Gets uncover calls.</summary>
-    public long ColumnsUncovered { get; }
+    public long ColumnsUncovered { get; internal init; }
 
     /// <summary>Gets vertical node removals.</summary>
-    public long NodesRemoved { get; }
+    public long NodesRemoved { get; internal init; }
 
     /// <summary>Gets vertical node restorations.</summary>
-    public long NodesRestored { get; }
+    public long NodesRestored { get; internal init; }
 
     /// <summary>Gets zero-size selected columns.</summary>
-    public long DeadEnds { get; }
+    public long DeadEnds { get; internal init; }
 
     /// <summary>Gets completely undone row choices.</summary>
-    public long Backtracks { get; }
+    public long Backtracks { get; internal init; }
 
     /// <summary>Gets maximum selected-row depth.</summary>
-    public int MaximumDepth { get; }
+    public int MaximumDepth { get; internal init; }
 
     /// <summary>Gets emitted solutions.</summary>
-    public int SolutionsFound { get; }
+    public int SolutionsFound { get; internal init; }
 
     /// <summary>Gets elapsed search time.</summary>
-    public TimeSpan Elapsed { get; }
+    public TimeSpan Elapsed { get; internal init; }
 }
