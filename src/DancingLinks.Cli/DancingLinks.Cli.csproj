@@ -4,6 +4,8 @@
     <AssemblyName>dlx</AssemblyName>
     <RootNamespace>DancingLinks.Cli</RootNamespace>
     <PublishAot Condition="'$(PublishAot)' == ''">false</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
