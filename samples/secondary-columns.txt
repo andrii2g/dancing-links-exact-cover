@@ -1,0 +1,13 @@
+# X is optional but may be covered at most once.
+# Expected solutions:
+# R1+R2
+# R3+R2
+# R3+R4
+
+columns: A B X
+secondary: X
+
+R1: 1 0 1
+R2: 0 1 0
+R3: 1 0 0
+R4: 0 1 1

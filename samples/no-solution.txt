@@ -1,0 +1,5 @@
+# Column B has no candidate rows.
+
+columns: A B
+R1: 1 0
+R2: 1 0

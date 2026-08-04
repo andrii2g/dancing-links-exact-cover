@@ -1,0 +1,15 @@
+N-Queens 4 has two solutions.
+
+Solution 1
+
+. Q . .
+. . . Q
+Q . . .
+. . Q .
+
+Solution 2
+
+. . Q .
+Q . . .
+. . . Q
+. Q . .
