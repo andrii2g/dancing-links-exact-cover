@@ -1,0 +1,4 @@
+[*.cs]
+# Public solver remains an instance facade as specified; explicit guards preserve parameter semantics.
+dotnet_diagnostic.CA1822.severity = none
+dotnet_diagnostic.CA1512.severity = none
