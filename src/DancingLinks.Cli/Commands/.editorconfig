@@ -1,0 +1,3 @@
+[*.cs]
+# TryCreate follows the standard trailing-out-parameter pattern.
+dotnet_diagnostic.CA1068.severity = none
