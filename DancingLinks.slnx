@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DancingLinks.Core/DancingLinks.Core.csproj" />
+    <Project Path="src/DancingLinks.Cli/DancingLinks.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DancingLinks.Core.Tests/DancingLinks.Core.Tests.csproj" />
+  </Folder>
+</Solution>
