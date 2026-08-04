@@ -25,3 +25,4 @@ coverage/
 # Native AOT
 *.dbg
 *.dSYM/
+/.codex

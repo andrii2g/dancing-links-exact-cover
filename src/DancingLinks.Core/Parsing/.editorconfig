@@ -1,0 +1,3 @@
+[*.cs]
+# BinaryMatrixParser intentionally follows the documented instance-based facade API.
+dotnet_diagnostic.CA1822.severity = none
