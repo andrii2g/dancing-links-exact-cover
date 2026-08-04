@@ -233,13 +233,36 @@ public sealed class BinaryMatrixParser
             throw Error("row contains no primary 1.", sourceName, lineNumber, physicalLine, bitsText.Trim());
         }
 
+        var isAnonymous = rowName is null;
         rowName ??= CreateAnonymousName(rows.Count + 1, rowNames);
         if (!rowNames.Add(rowName))
         {
-            throw Error($"duplicate row name '{rowName}'.", sourceName, lineNumber, physicalLine, rowName);
+            if (!isAnonymous && RenameEarlierAnonymousRow(rows, rowName, rowNames))
+            {
+                rowNames.Add(rowName);
+            }
+            else
+            {
+                throw Error($"duplicate row name '{rowName}'.", sourceName, lineNumber, physicalLine, rowName);
+            }
         }
 
-        rows.Add(new ParsedRow(rowName, indexes.ToArray()));
+        rows.Add(new ParsedRow(rowName, indexes.ToArray(), isAnonymous));
+    }
+
+    private static bool RenameEarlierAnonymousRow(List<ParsedRow> rows, string explicitName, HashSet<string> rowNames)
+    {
+        var index = rows.FindIndex(row => row.IsAnonymous && string.Equals(row.Name, explicitName, StringComparison.Ordinal));
+        if (index < 0)
+        {
+            return false;
+        }
+
+        rowNames.Remove(explicitName);
+        var replacement = CreateAnonymousName(rows.Count + 1, rowNames);
+        rowNames.Add(replacement);
+        rows[index] = rows[index] with { Name = replacement };
+        return true;
     }
 
     private static string CreateAnonymousName(int ordinal, HashSet<string> existingNames)
@@ -266,5 +289,5 @@ public sealed class BinaryMatrixParser
         return new MatrixParseException(message, sourceName, lineNumber, position < 0 ? null : position + 1);
     }
 
-    private sealed record ParsedRow(string Name, int[] ColumnIndexes);
+    private sealed record ParsedRow(string Name, int[] ColumnIndexes, bool IsAnonymous);
 }
